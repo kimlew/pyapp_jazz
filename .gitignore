@@ -66,6 +66,8 @@ ipython_config.py
 
 # pyenv
 .python-version
+Pipfile
+Pipfile.lock
 
 # Environments
 .env
