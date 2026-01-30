@@ -12,12 +12,13 @@ See a deployed version at:
 
 `http://kimlew.pythonanywhere.com/`
 
-See the Pipfile for the requirements and dependencies. See the Pipfile.lock for the specific versions. This app has been tested with:
-- Python 3.10
-- Flask 2.2.3
-- Jinja2 3.1.2
+See the requirements.txt for the requirements and dependencies. This app 
+has been tested with:
+- python 3.14
+- flask 3.1.2
+- jinja2 3.1.2
 - python-dotenv 1.0.0
-- mysql-connector-python 8.0.32
+- mysql-connector-python 9.5.0
 - mysql 8.0
 
 ### To run the web app locally
@@ -34,11 +35,12 @@ The MySQL installation and setup differs on a Mac, on Linux, etc. Refer to sites
 
 1. Clone the repository from GitHub.com:
 
-  `git clone https://github.com/kimlew/pythonapp-createjazzlyric`
+  `git clone https://github.com/kimlew/pyapp_jazz.git'
+
 
 2. Change to the project directory with:
 
-  `cd pythonapp-createjazzlyric`
+  `cd pyapp_jazz`
 
 
 #### C. Create the MySQL database and table
@@ -63,7 +65,7 @@ mysql -u root -p
   DESCRIBE lyric;
   SELECT * FROM lyric;
   ```
-  Note: The table is empty if it is being created for the the first time.
+  Note: The table is empty if it is being created for the first time.
 
 5. Type `exit;` to exit MySQL.
 
@@ -72,15 +74,15 @@ mysql -u root -p
 
 1. Make sure you are still in the project directory, `pythonapp-createjazzlyric`.
 
-2. Create an environment with Python 3.10 and start/activate the environment:
+2. Create an environment with Python 3.14 and start/activate the environment:
   ```
-  python3.10 -m venv .venv
+  python3 -m venv .venv
   source .venv/bin/activate         
   ```
 
-3. Make sure you have a recent version of `pip3`. Then install the project package requirements and dependencies with:
+3. Onstall the project package requirements and dependencies with:
 
-  `pip3 install -r requirements.txt`
+  `pip install -r requirements.txt`
 
 4. Verify the correct versions Python & Flask are installed with:
 
@@ -90,9 +92,9 @@ mysql -u root -p
 
   ```
   (.venv) mac$ flask --version
-  Python 3.10.10
-  Flask 2.2.3
-  Werkzeug 2.2.3
+  Python 3.14.2
+  Flask 3.1.2
+  Werkzeug 3.1.5
   ```
 
 5. Define 4 environment variables with an appropriate host and MySQL database values, e.g., run each of these commands:
@@ -101,7 +103,7 @@ mysql -u root -p
   export DB_HOST=localhost
   export DB_NAME=lyric_db
   export DB_USER=mysqlusernameonhost
-  export DB_PASSWORD=mysqlpassword
+  export DB_PASSWORD='mysqlpassword'
   ```
 
   Note: The `conn_dict` variable in `conn_vars_dict.py` assigns the values to corresponding `os` module variables that the script uses.
